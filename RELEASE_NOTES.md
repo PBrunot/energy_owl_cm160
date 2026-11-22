@@ -1,10 +1,15 @@
-# Energy OWL 0.9.7
+# Energy OWL 0.9.8
 
 - **Energy Dashboard backfill confirmed on a physical CM160.** Energy OWL
   automatically backfills missing Energy Dashboard data when the monitor supplies
   the corresponding historical minute readings. Recovered data appeared in the
   dashboard during testing, and the logs showed one completion event for the
   recovery while subsequent routine imports stayed silent.
+- The README now focuses on installation, serial port and voltage configuration,
+  and choosing the right Energy Dashboard source.
+
+## Energy OWL 0.9.7
+
 - Open your CM160 device page in Home Assistant and press **Reconnect serial port**
   under **Configuration** to close and reopen the port without restarting Home
   Assistant. The button stays available during serial outages while the entry is loaded.
