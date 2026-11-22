@@ -11,10 +11,10 @@
     "@PBrunot"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/PBrunot/energy_owl_hacs",
+  "documentation": "https://github.com/PBrunot/energy_owl_cm160",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/PBrunot/energy_owl_hacs/issues",
+  "issue_tracker": "https://github.com/PBrunot/energy_owl_cm160/issues",
   "loggers": [
     "owlsensor"
   ],

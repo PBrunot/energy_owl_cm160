@@ -1,11 +1,11 @@
 # Energy OWL CM160 — Home Assistant Integration
 
 [![HACS Badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
-[![Version](https://img.shields.io/github/v/release/PBrunot/energy_owl_hacs)](https://github.com/PBrunot/energy_owl_hacs/releases)
-[![Tests](https://github.com/PBrunot/energy_owl_hacs/actions/workflows/tests.yml/badge.svg)](https://github.com/PBrunot/energy_owl_hacs/actions/workflows/tests.yml)
-[![Validation](https://github.com/PBrunot/energy_owl_hacs/actions/workflows/validate.yml/badge.svg)](https://github.com/PBrunot/energy_owl_hacs/actions/workflows/validate.yml)
-[![License](https://img.shields.io/github/license/PBrunot/energy_owl_hacs)](LICENSE)
-[![Issues](https://img.shields.io/github/issues/PBrunot/energy_owl_hacs)](https://github.com/PBrunot/energy_owl_hacs/issues)
+[![Version](https://img.shields.io/github/v/release/PBrunot/energy_owl_cm160)](https://github.com/PBrunot/energy_owl_cm160/releases)
+[![Tests](https://github.com/PBrunot/energy_owl_cm160/actions/workflows/tests.yml/badge.svg)](https://github.com/PBrunot/energy_owl_cm160/actions/workflows/tests.yml)
+[![Validation](https://github.com/PBrunot/energy_owl_cm160/actions/workflows/validate.yml/badge.svg)](https://github.com/PBrunot/energy_owl_cm160/actions/workflows/validate.yml)
+[![License](https://img.shields.io/github/license/PBrunot/energy_owl_cm160)](LICENSE)
+[![Issues](https://img.shields.io/github/issues/PBrunot/energy_owl_cm160)](https://github.com/PBrunot/energy_owl_cm160/issues)
 
 Home Assistant custom integration for the **OWL CM160** USB energy monitor.
 See live current, estimated power and energy, and automatically backfill missing
@@ -37,13 +37,13 @@ Assistant runs in a VM or container, pass the USB device through to it.
 ### HACS (recommended)
 
 1. In HACS, open the three-dot menu and select **Custom repositories**.
-2. Add `https://github.com/PBrunot/energy_owl_hacs` as an **Integration**.
+2. Add `https://github.com/PBrunot/energy_owl_cm160` as an **Integration**.
 3. Search HACS for **Energy OWL** and install it.
 4. Restart Home Assistant.
 
 ### Manual installation
 
-1. Download the latest release from [GitHub Releases](https://github.com/PBrunot/energy_owl_hacs/releases).
+1. Download the latest release from [GitHub Releases](https://github.com/PBrunot/energy_owl_cm160/releases).
 2. Copy `custom_components/energy_owl/` into the `custom_components/` directory
    in your Home Assistant configuration folder.
 3. Restart Home Assistant.
@@ -114,7 +114,7 @@ longer need it. Previously recorded history is retained.
 
 ## Project links
 
-- [Release notes](RELEASE_NOTES.md) and [earlier releases](https://github.com/PBrunot/energy_owl_hacs/releases)
+- [Release notes](RELEASE_NOTES.md) and [earlier releases](https://github.com/PBrunot/energy_owl_cm160/releases)
 - [Development and validation](docs/development.md) and [Home Assistant quality-scale audit](docs/quality-scale.md)
-- [Report an issue](https://github.com/PBrunot/energy_owl_hacs/issues)
+- [Report an issue](https://github.com/PBrunot/energy_owl_cm160/issues)
 - [MIT license](LICENSE)

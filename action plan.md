@@ -146,7 +146,7 @@ GitHub authentication was restored by the user and verified with GitHub CLI and 
 
 ## Open issue #5: two distinct errors
 
-Issue: https://github.com/PBrunot/energy_owl_hacs/issues/5
+Issue: https://github.com/PBrunot/energy_owl_cm160/issues/5
 Title: SQL failure makes all Home assistant statistics fail. Only open issue found, no comments at review time.
 
 ### Confirmed invalid statistic ID
