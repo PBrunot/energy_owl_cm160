@@ -8,6 +8,11 @@ from homeassistant.core import HomeAssistant
 from . import EnergyOwlConfigEntry
 
 
+def _dependency_versions() -> dict[str, str]:
+    """Read the installed dependency versions."""
+    return {name: version(name) for name in ("owlsensor", "serialx")}
+
+
 async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: EnergyOwlConfigEntry
 ) -> dict[str, Any]:
@@ -15,7 +20,7 @@ async def async_get_config_entry_diagnostics(
     return {
         "config_entry": {"title": entry.title, "version": entry.version,
                          "port": entry.data["port"]},
-        "dependencies": {name: version(name) for name in ("owlsensor", "serialx")},
+        "dependencies": await hass.async_add_executor_job(_dependency_versions),
         "coordinator": entry.runtime_data.coordinator.diagnostics_snapshot(),
         "import": (entry.runtime_data.importer.diagnostics_snapshot()
                    if entry.runtime_data.importer else {"enabled": False}),

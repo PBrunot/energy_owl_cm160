@@ -1,5 +1,7 @@
 """Coverage for freshness, identity continuity and public diagnostics."""
 from datetime import timedelta
+from importlib.metadata import version
+from threading import get_ident
 from unittest.mock import patch
 
 import pytest
@@ -65,9 +67,21 @@ async def test_reconfigure_retains_identities(hass, mock_config_entry, mock_coor
 async def test_diagnostics(hass, mock_config_entry, mock_coordinator):
     mock_config_entry.runtime_data = EnergyOwlData(mock_coordinator)
     mock_coordinator.diagnostics_snapshot.return_value = {"connected": True}
-    data = await async_get_config_entry_diagnostics(hass, mock_config_entry)
+    event_loop_thread = get_ident()
+
+    def version_off_event_loop(name):
+        assert get_ident() != event_loop_thread
+        return version(name)
+
+    with patch(
+        "custom_components.energy_owl.diagnostics.version",
+        side_effect=version_off_event_loop,
+    ):
+        data = await async_get_config_entry_diagnostics(hass, mock_config_entry)
+
     assert data["coordinator"] == {"connected": True}
-    assert data["dependencies"]["owlsensor"]
+    assert data["dependencies"].keys() == {"owlsensor", "serialx"}
+    assert all(data["dependencies"].values())
     assert data["import"] == {"enabled": False}
 
 

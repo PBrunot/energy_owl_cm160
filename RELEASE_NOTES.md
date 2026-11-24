@@ -1,4 +1,10 @@
-# Energy OWL 0.9.8
+# Energy OWL 0.9.9
+
+- Diagnostics read the installed `owlsensor` and `serialx` versions off the Home Assistant event loop.
+- On Home Assistant versions that support serial port attribution, Energy OWL appears under **Used by** for its configured port in **Settings → Connectivity → Serial**.
+- Documentation and issue links point directly to the renamed `PBrunot/energy_owl_cm160` repository.
+
+## Energy OWL 0.9.8
 
 - **Energy Dashboard backfill confirmed on a physical CM160.** Energy OWL
   automatically backfills missing Energy Dashboard data when the monitor supplies
