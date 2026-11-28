@@ -32,6 +32,7 @@ Energy Dashboard data from readings stored on the monitor.
 Connect an OWL CM160 by USB to the machine running Home Assistant. If Home
 Assistant runs in a VM or container, pass the USB device through to it.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### HACS / Marketplace (recommended)
@@ -55,6 +56,7 @@ remove that entry; HACS now lists it by default and keeps updates working.
 2. Copy `custom_components/energy_owl/` into the `custom_components/` directory
    in your Home Assistant configuration folder.
 3. Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
