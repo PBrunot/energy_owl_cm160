@@ -34,13 +34,15 @@ Assistant runs in a VM or container, pass the USB device through to it.
 
 ## Installation
 
-### HACS (recommended)
+### HACS / Marketplace (recommended)
 
-Energy OWL is available in the default HACS store.
+Energy OWL is available in the default HACS store. Starting with Home Assistant
+2026.11, HACS is built in as the **Marketplace**; on earlier versions,
+[install HACS](https://hacs.xyz/docs/use/) first.
 
 [![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=PBrunot&repository=energy_owl_cm160&category=integration)
 
-1. In HACS, search for **Energy OWL** and open it, or use the button above.
+1. In HACS (or the Marketplace), search for **Energy OWL** and open it, or use the button above.
 2. Select **Download** and confirm.
 3. Restart Home Assistant.
 

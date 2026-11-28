@@ -58,6 +58,7 @@ forwarding and coordinator setup. HA production runs on another machine; local t
 are available in WSL and do not need access to production.
 
 CI runs minimum/baseline full tests, a current HA runtime smoke check, pinned Ruff, local metadata
-checks, hassfest and HACS validation. HACS brand registration is explicitly deferred.
+checks, hassfest and HACS validation. The repository is in the default HACS store;
+the bundled brand/icon.png satisfies the HACS brands check.
 Run relevant tests and git diff --check before committing. Do not release or publish
 unless the user explicitly requests it.
