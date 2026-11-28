@@ -1,6 +1,6 @@
 # Energy OWL CM160 — Home Assistant Integration
 
-[![HACS Badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration)
 [![Version](https://img.shields.io/github/v/release/PBrunot/energy_owl_cm160)](https://github.com/PBrunot/energy_owl_cm160/releases)
 [![Tests](https://github.com/PBrunot/energy_owl_cm160/actions/workflows/tests.yml/badge.svg)](https://github.com/PBrunot/energy_owl_cm160/actions/workflows/tests.yml)
 [![Validation](https://github.com/PBrunot/energy_owl_cm160/actions/workflows/validate.yml/badge.svg)](https://github.com/PBrunot/energy_owl_cm160/actions/workflows/validate.yml)
@@ -36,10 +36,16 @@ Assistant runs in a VM or container, pass the USB device through to it.
 
 ### HACS (recommended)
 
-1. In HACS, open the three-dot menu and select **Custom repositories**.
-2. Add `https://github.com/PBrunot/energy_owl_cm160` as an **Integration**.
-3. Search HACS for **Energy OWL** and install it.
-4. Restart Home Assistant.
+Energy OWL is available in the default HACS store.
+
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=PBrunot&repository=energy_owl_cm160&category=integration)
+
+1. In HACS, search for **Energy OWL** and open it, or use the button above.
+2. Select **Download** and confirm.
+3. Restart Home Assistant.
+
+If you previously added this repository under **Custom repositories**, you can
+remove that entry; HACS now lists it by default and keeps updates working.
 
 ### Manual installation
 
