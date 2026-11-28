@@ -22,5 +22,5 @@
   "requirements": [
     "owlsensor==0.7.2"
   ],
-  "version": "0.9.9"
+  "version": "1.0.0"
 }

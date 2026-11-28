@@ -1,4 +1,16 @@
-# Energy OWL 0.9.9
+# Energy OWL 1.0.0
+
+Energy OWL 1.0.0 is the first stable release. It contains no functional changes
+from 0.9.9; no migration or reconfiguration is needed when updating.
+
+- Energy OWL is available in the default HACS store, and in the Home Assistant
+  **Marketplace** on versions where HACS is built in. If you previously added this
+  repository under **Custom repositories**, you can remove that entry.
+- The store listing is named **Energy Owl CM160 Serial port integration**.
+- The README installation steps are hidden on the Marketplace page from Home
+  Assistant 2026.12, where the page provides its own install button.
+
+## Energy OWL 0.9.9
 
 - Diagnostics read the installed `owlsensor` and `serialx` versions off the Home Assistant event loop.
 - On Home Assistant versions that support serial port attribution, Energy OWL appears under **Used by** for its configured port in **Settings → Connectivity → Serial**.
