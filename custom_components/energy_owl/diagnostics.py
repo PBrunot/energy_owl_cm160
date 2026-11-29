@@ -24,4 +24,18 @@ async def async_get_config_entry_diagnostics(
         "coordinator": entry.runtime_data.coordinator.diagnostics_snapshot(),
         "import": (entry.runtime_data.importer.diagnostics_snapshot()
                    if entry.runtime_data.importer else {"enabled": False}),
+        # The statistic ID can embed a utility account number; it is not exposed.
+        "power_factor": _power_factor_snapshot(entry),
+    }
+
+
+def _power_factor_snapshot(entry: EnergyOwlConfigEntry) -> dict[str, Any]:
+    source = entry.runtime_data.power_factor
+    if source is None:
+        return {"configured": False}
+    return {
+        "configured": True,
+        "last_known": source.latest,
+        "last_known_hour": source.latest_start.isoformat() if source.latest_start else None,
+        "value_used": source.value,
     }

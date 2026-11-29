@@ -2,20 +2,24 @@
 
 import logging
 from dataclasses import dataclass
+from datetime import timedelta
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.event import async_track_time_interval
 
 from .const import (
     CONF_ENABLE_HISTORICAL,
     CONF_NOT_FIRST_RUN,
+    CONF_POWER_FACTOR_STATISTIC,
     DEFAULT_ENABLE_HISTORICAL,
     DOMAIN,
 )
 from .coordinator import OwlDataUpdateCoordinator
+from .power_factor import PowerFactorSource
 from .services import async_setup_services
 from .statistics import OwlStatisticsImporter
 
@@ -24,6 +28,7 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 PLATFORMS = [Platform.BUTTON, Platform.SENSOR]
 
 _LOGGER = logging.getLogger(__name__)
+POWER_FACTOR_REFRESH_INTERVAL = timedelta(hours=1)
 
 
 @dataclass
@@ -32,6 +37,7 @@ class EnergyOwlData:
 
     coordinator: OwlDataUpdateCoordinator
     importer: OwlStatisticsImporter | None = None
+    power_factor: PowerFactorSource | None = None
 
 
 type EnergyOwlConfigEntry = ConfigEntry[EnergyOwlData]
@@ -48,9 +54,23 @@ async def async_setup_entry(hass: HomeAssistant, entry: EnergyOwlConfigEntry) ->
     port = entry.data[CONF_PORT]
 
     coordinator = OwlDataUpdateCoordinator(hass, port)
+    power_factor = None
+    if statistic_id := entry.options.get(CONF_POWER_FACTOR_STATISTIC):
+        power_factor = PowerFactorSource(hass, statistic_id)
+        # A missing statistic must not prevent setup: energy then uses unity.
+        await power_factor.async_refresh_latest()
+
+        async def _refresh_power_factor(_now) -> None:
+            await power_factor.async_refresh_latest()
+
+        entry.async_on_unload(
+            async_track_time_interval(
+                hass, _refresh_power_factor, POWER_FACTOR_REFRESH_INTERVAL
+            )
+        )
     importer = None
     if entry.options.get(CONF_ENABLE_HISTORICAL, DEFAULT_ENABLE_HISTORICAL):
-        importer = OwlStatisticsImporter(hass, entry, coordinator)
+        importer = OwlStatisticsImporter(hass, entry, coordinator, power_factor)
 
     try:
         if importer:
@@ -79,7 +99,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: EnergyOwlConfigEntry) ->
             "First run detected. Historical and live packets may arrive interleaved."
         )
 
-    entry.runtime_data = EnergyOwlData(coordinator=coordinator, importer=importer)
+    entry.runtime_data = EnergyOwlData(
+        coordinator=coordinator, importer=importer, power_factor=power_factor
+    )
     entry.async_on_unload(entry.add_update_listener(_update_listener))
 
     try:

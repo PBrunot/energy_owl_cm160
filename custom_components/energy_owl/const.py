@@ -6,6 +6,7 @@ CONF_NOT_FIRST_RUN = "not_first_run"
 CONF_ENABLE_HISTORICAL = "enable_historical_import"
 CONF_VOLTAGE = "voltage"
 CONF_VOLTAGE_ENTITY = "voltage_entity"
+CONF_POWER_FACTOR_STATISTIC = "power_factor_statistic"
 
 MODEL = "CM160"
 

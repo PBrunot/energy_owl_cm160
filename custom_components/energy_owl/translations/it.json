@@ -31,14 +31,20 @@
         "data": {
           "enable_historical_import": "Importa dati storici",
           "voltage_entity": "Entità della tensione (facoltativa)",
-          "voltage": "Tensione predefinita (V)"
+          "voltage": "Tensione predefinita (V)",
+          "power_factor_statistic": "Statistica del fattore di potenza (facoltativa)"
         },
         "data_description": {
           "enable_historical_import": "Importa i dati energetici storici del CM160 nelle statistiche di Home Assistant. Disattiva questa opzione se non ti servono i dati passati o se vuoi ridurre il carico sul database.",
           "voltage_entity": "Seleziona un sensore che fornisca la tensione di rete, ad esempio un contatore intelligente. Lascia il campo vuoto per usare il valore fisso qui sotto.",
-          "voltage": "Tensione di rete in volt usata per calcolare la potenza (W) e l’energia (kWh) dalla corrente misurata. Valori tipici: 230 V in Europa e 120 V in Nord America. Si applica se non è stata selezionata un’entità della tensione."
+          "voltage": "Tensione di rete in volt usata per calcolare la potenza (W) e l’energia (kWh) dalla corrente misurata. Valori tipici: 230 V in Europa e 120 V in Nord America. Si applica se non è stata selezionata un’entità della tensione.",
+          "power_factor_statistic": "Fattore di potenza orario (senza unità o in %) applicato solo all’energia stimata (kWh); la potenza resta apparente. Scegli un sensore con statistiche a lungo termine o una statistica importata. Le fonti in ritardo, come le stime del fornitore, devono importare statistiche retrodatate. Le ore senza valore riutilizzano l’ultimo noto; se nessuno è noto, si usa 1. Una modifica ricalcola lo storico salvato."
         }
       }
+    },
+    "error": {
+      "power_factor_not_found": "La statistica selezionata non esiste o non ha una media oraria.",
+      "power_factor_invalid": "La statistica selezionata deve essere senza unità o in %."
     }
   },
   "entity": {

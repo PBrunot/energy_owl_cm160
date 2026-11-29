@@ -31,14 +31,20 @@
         "data": {
           "enable_historical_import": "Import historical data",
           "voltage_entity": "Voltage entity (optional)",
-          "voltage": "Default voltage (V)"
+          "voltage": "Default voltage (V)",
+          "power_factor_statistic": "Power factor statistic (optional)"
         },
         "data_description": {
           "enable_historical_import": "When enabled, the integration imports historical energy records from the CM160 device into Home Assistant statistics. Disable if you do not need past data or want to reduce database load.",
           "voltage_entity": "Select a sensor that provides the grid voltage (e.g. from a smart meter or energy monitor). Leave empty to use the fixed default voltage below.",
-          "voltage": "Grid voltage in Volts used to calculate power (W) and energy (kWh) from the measured current. Typical values: 230 V (Europe), 120 V (North America). Only used when no voltage entity is selected above."
+          "voltage": "Grid voltage in Volts used to calculate power (W) and energy (kWh) from the measured current. Typical values: 230 V (Europe), 120 V (North America). Only used when no voltage entity is selected above.",
+          "power_factor_statistic": "Hourly power factor (unitless or %) applied to estimated energy (kWh) only; power stays apparent. Choose a sensor with long-term statistics or an imported statistic. Delayed sources such as utility estimates must import backdated statistics. Hours without a value reuse the last known one; when none is known, 1 is used. Changing this recomputes stored history."
         }
       }
+    },
+    "error": {
+      "power_factor_not_found": "The selected statistic does not exist or has no hourly mean.",
+      "power_factor_invalid": "The selected statistic must be unitless or in %."
     }
   },
   "entity": {

@@ -1,4 +1,8 @@
-"""Validated timestamp-based energy estimates (unity power factor)."""
+"""Validated timestamp-based energy estimates.
+
+Intervals carry apparent power (current x voltage) unless a caller applies a
+power factor explicitly; see power_factor.py and the statistics ledger.
+"""
 
 from __future__ import annotations
 
@@ -57,7 +61,9 @@ class LiveEnergyIntegrator:
     def reset(self):
         self._previous = None
 
-    def sample(self, current, voltage, timestamp, *, valid=True, now=None):
+    def sample(
+        self, current, voltage, timestamp, *, valid=True, now=None, power_factor=1.0
+    ):
         try:
             if not valid or timestamp is None:
                 raise ValueError("Unavailable sample")
@@ -65,7 +71,11 @@ class LiveEnergyIntegrator:
             now = dt_util.as_utc(now or dt_util.utcnow())
             if not 0 <= (now - timestamp).total_seconds() <= MAX_SAMPLE_GAP:
                 raise ValueError("Stale sample")
-            power = positive_number(current, allow_zero=True) * positive_number(voltage)
+            power = (
+                positive_number(current, allow_zero=True)
+                * positive_number(voltage)
+                * positive_number(power_factor)
+            )
             if not isfinite(power):
                 raise ValueError("Power overflow")
         except (TypeError, ValueError):

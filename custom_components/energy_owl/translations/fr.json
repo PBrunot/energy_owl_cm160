@@ -31,14 +31,20 @@
         "data": {
           "enable_historical_import": "Importer les données historiques",
           "voltage_entity": "Entité de tension (facultative)",
-          "voltage": "Tension par défaut (V)"
+          "voltage": "Tension par défaut (V)",
+          "power_factor_statistic": "Statistique du facteur de puissance (facultative)"
         },
         "data_description": {
           "enable_historical_import": "Importe les données énergétiques historiques du CM160 dans les statistiques de Home Assistant. Désactivez cette option si vous n’avez pas besoin des données passées ou souhaitez réduire la charge de la base de données.",
           "voltage_entity": "Sélectionnez un capteur qui fournit la tension du secteur, par exemple un compteur intelligent. Laissez ce champ vide pour utiliser la valeur fixe ci-dessous.",
-          "voltage": "Tension du secteur en volts utilisée pour calculer la puissance (W) et l’énergie (kWh) à partir du courant mesuré. Valeurs typiques : 230 V en Europe et 120 V en Amérique du Nord. S’applique si aucune entité de tension n’est sélectionnée."
+          "voltage": "Tension du secteur en volts utilisée pour calculer la puissance (W) et l’énergie (kWh) à partir du courant mesuré. Valeurs typiques : 230 V en Europe et 120 V en Amérique du Nord. S’applique si aucune entité de tension n’est sélectionnée.",
+          "power_factor_statistic": "Facteur de puissance horaire (sans unité ou en %) appliqué uniquement à l’énergie estimée (kWh) ; la puissance reste apparente. Choisissez un capteur avec statistiques à long terme ou une statistique importée. Les sources différées, comme les estimations du fournisseur, doivent importer des statistiques datées rétroactivement. Les heures sans valeur reprennent la dernière connue ; sans valeur connue, 1 est utilisé. Un changement recalcule l’historique enregistré."
         }
       }
+    },
+    "error": {
+      "power_factor_not_found": "La statistique sélectionnée n’existe pas ou n’a pas de moyenne horaire.",
+      "power_factor_invalid": "La statistique sélectionnée doit être sans unité ou en %."
     }
   },
   "entity": {

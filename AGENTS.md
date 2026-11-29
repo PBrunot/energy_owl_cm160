@@ -18,6 +18,7 @@ See docs/quality-scale.md for the rule audit and outstanding gaps.
   intervals, device-local timezone/DST normalization, bounded live integration.
 - `statistics.py`: entry-owned importer and durable EnergyLedger in atomic HA Store;
   combined history/live external statistics via async_add_external_statistics.
+- `power_factor.py`: optional hourly power factor statistic and last known value.
 - `services.py`: explicit single-device actions, schemas, translated action errors.
 - `sensor.py`: creates current, power, cumulative live energy and disabled diagnostic
   sync-status entities. Per-entity implementations live in their own modules.
@@ -35,7 +36,12 @@ first accepted historical voltage is retained. Do not invent missing intervals.
 Live integration uses receipt timestamps and a 90-second maximum gap. Restore,
 disconnect and session changes reset its baseline. Historical timestamps use HA's
 configured timezone; ambiguous/nonexistent local DST minutes are skipped.
-Power/energy estimates assume unity power factor and documented voltage settings.
+Estimates use documented voltage settings. `power_factor.py` reads an optional
+hourly-mean Recorder statistic (unitless or %, magnitude in (0, 1]). The ledger
+stores apparent energy and applies hourly power factors only when building
+statistics; hours without a value reuse the last known one, otherwise unity.
+A source change clears stored power factors. Power factor applies to energy only:
+the Power sensor stays apparent. Never fail energy accounting on a missing value.
 
 Serialize collector access with the lifecycle lock. Use unlocked helpers only while
 holding it. Close old collectors before replacement. `connect()` returns a boolean:

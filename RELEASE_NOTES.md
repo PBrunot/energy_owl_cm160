@@ -1,4 +1,22 @@
-# Energy OWL 1.0.0
+# Energy OWL 1.1.0b1 (beta)
+
+This is a beta. In HACS it is offered only after enabling **Show beta versions**
+for Energy OWL. Updating needs no migration; without the new option, results are
+identical to 1.0.0.
+
+- New optional **Power factor statistic** option. Estimated energy becomes
+  current × voltage × power factor, using the selected statistic's hourly mean.
+  The **Power** sensor stays apparent (current × voltage).
+- Hours without a power factor yet reuse the last known value and are corrected
+  when late values arrive, such as estimates derived from utility meter readings.
+  Before any value is known, or if the statistic is unavailable, 1.0 is used.
+- With historical import enabled, the **Estimated Energy** statistic is
+  recomputed for all stored history when the option is selected, changed or
+  removed. The live **Energy** sensor applies the last known value to new readings.
+- Diagnostics report whether a power factor is configured and the value in use,
+  without the statistic ID.
+
+## Energy OWL 1.0.0
 
 Energy OWL 1.0.0 is the first stable release. It contains no functional changes
 from 0.9.9; no migration or reconfiguration is needed when updating.

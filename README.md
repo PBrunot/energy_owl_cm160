@@ -72,6 +72,7 @@ Open **Configure** on the integration entry to change these options.
 | Import historical data | Enabled | Adds stored CM160 readings to the Energy Dashboard source alongside live energy. |
 | Voltage entity (optional) | None | Uses a Home Assistant voltage sensor for live power and energy estimates. |
 | Default voltage (V) | 230 V | Used for historical estimates and whenever a live voltage reading is unavailable. Set this to your nominal supply voltage. |
+| Power factor statistic (optional) | None (1.0) | Applies an hourly power factor to estimated energy. See [Power factor](#power-factor). |
 
 Use **Reconfigure** to change the serial port for the same CM160 while keeping
 its existing entities and energy history.
@@ -89,8 +90,32 @@ periods for which the CM160 supplies readings. Keep the monitor's clock set to
 Home Assistant's local time. Ambiguous or nonexistent minutes during daylight
 saving changes are skipped.
 
-Power and energy are estimated from measured current and configured voltage,
-assuming a power factor of 1.
+Power and energy are estimated from measured current and configured voltage.
+Without a power factor statistic, a power factor of 1 is assumed.
+
+### Power factor
+
+The CM160 measures current only, so its estimates are apparent power and energy.
+Select a **Power factor statistic** to convert estimated energy (kWh) to real
+energy: energy = current × voltage × power factor. The **Power** sensor is not
+changed and stays apparent (current × voltage), so it can still be used to
+estimate the power factor.
+
+- Choose any Home Assistant statistic with an hourly mean, unitless or in %:
+  a power factor sensor with long-term statistics, or an imported statistic.
+- Sources that report late, such as power factor estimates derived from utility
+  meter readings, must import statistics dated to the hours they describe. A
+  sensor whose state only changes days later would be applied to the wrong hours.
+- Each hour uses its hourly mean. Hours without a value yet reuse the last known
+  power factor and are corrected when the value arrives. Before any value is
+  known, or if the statistic becomes unavailable, 1.0 is used.
+- With **Import historical data** enabled, the **Estimated Energy** statistic is
+  recomputed for all stored history when a power factor is selected, changed,
+  or removed, and whenever late values arrive.
+- The live **Energy** sensor uses the last known power factor for new readings.
+  Its running total is not corrected retroactively.
+- Leading or lagging signs are ignored. Each hour applies one mean value, which
+  is an approximation when the load varies within that hour.
 
 ![Home Assistant Integration](https://github.com/user-attachments/assets/20e1dcac-2248-4dd1-9a46-9dbcfda59633)
 

@@ -21,6 +21,7 @@ from serialx import SerialException
 
 from .const import (
     CONF_ENABLE_HISTORICAL,
+    CONF_POWER_FACTOR_STATISTIC,
     CONF_VOLTAGE,
     CONF_VOLTAGE_ENTITY,
     DEFAULT_ENABLE_HISTORICAL,
@@ -28,6 +29,7 @@ from .const import (
     DOMAIN,
     MODEL,
 )
+from .power_factor import PowerFactorSource, PowerFactorStatisticError
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -140,16 +142,26 @@ class OwlOptionsFlowHandler(OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Handle options form."""
+        errors: dict[str, str] = {}
         if user_input is not None:
-            # Drop voltage_entity key when left empty so _get_voltage falls through to default.
-            cleaned: dict[str, Any] = {}
-            for key, value in user_input.items():
-                if key == CONF_VOLTAGE_ENTITY and not value:
-                    continue
-                cleaned[key] = value
-            return self.async_create_entry(data=cleaned)
+            # Drop optional selectors left empty so energy falls back to defaults.
+            cleaned: dict[str, Any] = {
+                key: value
+                for key, value in user_input.items()
+                if value or key not in (CONF_VOLTAGE_ENTITY, CONF_POWER_FACTOR_STATISTIC)
+            }
+            if statistic_id := cleaned.get(CONF_POWER_FACTOR_STATISTIC):
+                try:
+                    await PowerFactorSource(self.hass, statistic_id).async_unit()
+                except PowerFactorStatisticError as err:
+                    errors[CONF_POWER_FACTOR_STATISTIC] = f"power_factor_{err.reason}"
+                except Exception:  # Recorder unavailable or failing
+                    _LOGGER.exception("Cannot read power factor statistic %s", statistic_id)
+                    errors[CONF_POWER_FACTOR_STATISTIC] = "power_factor_not_found"
+            if not errors:
+                return self.async_create_entry(data=cleaned)
 
-        options = self.config_entry.options
+        options = {**self.config_entry.options, **(user_input or {})}
         schema = vol.Schema(
             {
                 vol.Required(
@@ -177,9 +189,15 @@ class OwlOptionsFlowHandler(OptionsFlow):
                         mode=selector.NumberSelectorMode.BOX,
                     )
                 ),
+                vol.Optional(
+                    CONF_POWER_FACTOR_STATISTIC,
+                    description={
+                        "suggested_value": options.get(CONF_POWER_FACTOR_STATISTIC)
+                    },
+                ): selector.StatisticSelector(selector.StatisticSelectorConfig()),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema)
+        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)
 
 
 class CannotConnect(HomeAssistantError):

@@ -16,6 +16,7 @@ from homeassistant.util import dt as dt_util
 from .base_entity import OwlEntity
 from .coordinator import OwlDataUpdateCoordinator
 from .energy import LiveEnergyIntegrator, positive_number
+from .power_factor import DEFAULT_POWER_FACTOR
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -23,8 +24,10 @@ _LOGGER = logging.getLogger(__name__)
 class OwlEnergySensor(OwlEntity, RestoreSensor):
     """Cumulative energy in kWh — compatible with Energy Dashboard.
 
-    Real-time energy is integrated from successive current readings.
-    Historical statistics are handled separately by the entry-owned importer.
+    Real-time energy is integrated from successive current readings, scaled by
+    the last known power factor (unity when none is configured or known yet).
+    Unlike the statistics ledger, this restored running total is not corrected
+    retroactively. Historical statistics are handled by the entry-owned importer.
     """
 
     _attr_translation_key = "energy"
@@ -77,10 +80,17 @@ class OwlEnergySensor(OwlEntity, RestoreSensor):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        """Expose the voltage used for live energy estimation."""
+        """Expose the voltage and power factor used for live energy estimation."""
         attrs = super().extra_state_attributes
         attrs["voltage_used_v"] = self._get_voltage()
+        attrs["power_factor_used"] = self._get_power_factor()
         return attrs
+
+    def _get_power_factor(self) -> float:
+        """Return the last known power factor, or unity when unavailable."""
+        runtime_data = getattr(self.config_entry, "runtime_data", None)
+        source = getattr(runtime_data, "power_factor", None)
+        return source.value if source is not None else DEFAULT_POWER_FACTOR
 
     @callback
     def _handle_coordinator_update(self) -> None:
@@ -95,6 +105,7 @@ class OwlEnergySensor(OwlEntity, RestoreSensor):
             self._get_voltage(),
             data.get("sample_timestamp"),
             valid=self.coordinator.last_update_success and data.get("connected", False),
+            power_factor=self._get_power_factor(),
         )
         if interval:
             self._total_kwh += interval.kwh
